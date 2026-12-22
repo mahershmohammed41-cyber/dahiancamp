@@ -500,6 +500,7 @@
                     <div class="relative flex-1">
                         <i data-lucide="search" class="w-5 h-5 text-blue-500 absolute right-3.5 top-3.5"></i>
                         <input type="text" id="admin-quick-search-input"
+                            oninput="debouncedQuickSearch()"
                             onkeydown="if(event.key==='Enter'){ event.preventDefault(); executeAdminQuickSearch(); }"
                             placeholder="ابحث عن أي ساكن (بالاسم، رقم الهوية، الجوال، الزوجة، أو الأبناء) للتعديل أو إضافة طرد..."
                             class="w-full pr-11 pl-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition text-sm font-medium">
@@ -1129,25 +1130,11 @@
                     <input type="file" id="import-file-input" accept=".json" onchange="importBackupJSON(event)" class="hidden">
                 </label>
             </div>
-        </div>
-    </div>
 
-    <!-- نافذة تأكيد الحذف المخصصة -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
-                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-            </div>
-            <div class="space-y-1.5">
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">تأكيد عملية الحذف</h3>
-                <p id="confirm-modal-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-            </div>
-            <div class="flex items-center justify-center gap-2.5 pt-2">
-                <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition cursor-pointer">
-                    إلغاء
-                </button>
-                <button type="button" id="confirm-modal-action-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
-                    نعم، احذف
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="clearAllAppData()" class="w-full flex items-center justify-center gap-2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span>حذف جميع البيانات والبدء من جديد</span>
                 </button>
             </div>
         </div>
@@ -1160,18 +1147,18 @@
     </div>
 
     <script>
-        // مفاتيح التخزين المحلي وإعدادات الربط السحابي
-        const STORAGE_KEY = 'ashab_alard_camp_db_v1';
-        const WIDOWS_STORAGE_KEY = 'ashab_alard_widows_db_v1';
-        const PENDING_SYNC_KEY = 'ashab_alard_pending_sync_v1';
-        const SCRIPT_URL_KEY = 'ashab_alard_google_script_url_v11';
-        const THEME_STORAGE_KEY = 'ashab_alard_theme_mode';
-        const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxSu5RetSb8h-fsy2Nk_RaK6uJe8yvWCVsPqrAfvKMyCrTwOUcfo3tc5Cs-xR3FE1AXDg/exec';
+        // مفاتيح التخزين المحلي وإعدادات الربط السحابي (مستقلة ونظيفة تماماً لمركز إيواء الدحيان)
+        const STORAGE_KEY = 'al_dahyan_shelter_db_v1';
+        const WIDOWS_STORAGE_KEY = 'al_dahyan_widows_db_v1';
+        const PENDING_SYNC_KEY = 'al_dahyan_pending_sync_v1';
+        const SCRIPT_URL_KEY = 'al_dahyan_google_script_url_v1';
+        const THEME_STORAGE_KEY = 'al_dahyan_theme_mode';
+        const DEFAULT_SCRIPT_URL = '';
 
-        // بيانات الدخول الإداري الاحتياطية في حال العمل دون إنترنت
+        // بيانات الدخول الإداري
         const FALLBACK_ADMIN_CREDENTIALS = {
-            username: 'ard',
-            password: 'ard2026'
+            username: 'dahian',
+            password: 'dahian1234'
         };
 
         let families = [];
@@ -1182,6 +1169,7 @@
         let isAdminAuthenticated = false;
         let currentAdminSession = { username: '', password: '' };
         let autoSyncTimer = null;
+        let quickSearchTimer = null;
         let deferredInstallPrompt = null;
         let pendingConfirmCallback = null;
         let isLocalStorageAvailable = true;
@@ -2464,6 +2452,18 @@
         }
 
         // البحث الشامل السريع من أعلى لوحة الإدارة (يشمل الأسر والأرامل)
+        function debouncedQuickSearch() {
+            clearTimeout(quickSearchTimer);
+            const val = (document.getElementById('admin-quick-search-input')?.value || '').trim();
+            if (!val) {
+                clearAdminQuickSearch();
+                return;
+            }
+            quickSearchTimer = setTimeout(() => {
+                executeAdminQuickSearch();
+            }, 150);
+        }
+
         function executeAdminQuickSearch() {
             const inputEl = document.getElementById('admin-quick-search-input');
             const resultsEl = document.getElementById('admin-quick-search-results');
@@ -3217,7 +3217,7 @@
         // تحميل نسخة احتياطية JSON
         function exportBackupJSON() {
             const backup = {
-                app: 'ashab_alard_camp',
+                app: 'al_dahyan_shelter_center',
                 exportedAt: new Date().toISOString(),
                 families,
                 widows
@@ -3230,6 +3230,25 @@
             a.click();
             URL.revokeObjectURL(url);
             showToast('تم تحميل النسخة الاحتياطية JSON');
+        }
+
+        // حذف جميع البيانات المحلية والبدء من جديد
+        function clearAllAppData() {
+            openConfirmModal('تحذير: سيتم حذف جميع سجلات الأسر والأرامل والطرود نهائياً. هل أنت متأكد من المتابعة؟', () => {
+                families = [];
+                widows = [];
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(WIDOWS_STORAGE_KEY);
+                    setPendingCloudSync(false);
+                } catch (e) {}
+                updateStats();
+                renderFamilies();
+                renderWidows();
+                clearAdminQuickSearch();
+                closeSyncModal();
+                showToast('تم حذف جميع البيانات بنجاح، التطبيق الآن فارغ وجاهز للعمل');
+            });
         }
 
         // استعادة نسخة احتياطية JSON
