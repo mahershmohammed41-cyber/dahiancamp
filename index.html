@@ -1751,8 +1751,14 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                                     ${children.map(ch => `
                                         <div class="bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-xl p-3">
-                                            <p class="font-bold text-slate-900 dark:text-white">${escapeHtml(ch.name)} (${escapeHtml(ch.gender || '-')})</p>
+                                            <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                                <p class="font-bold text-slate-900 dark:text-white">${escapeHtml(ch.name)} (${escapeHtml(ch.gender || '-')})</p>
+                                                <span class="${ch.healthStatus === 'مريض' ? 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300' : 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300'} text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                                    ${escapeHtml(ch.healthStatus || 'سليم')}
+                                                </span>
+                                            </div>
                                             <p class="text-slate-500 dark:text-slate-400 mt-0.5">هوية: ${escapeHtml(ch.idNumber || '-')} | ميلاد: ${escapeHtml(ch.birthDate || '-')}</p>
+                                            ${ch.healthStatus === 'مريض' && ch.healthNotes ? `<p class="text-rose-600 dark:text-rose-400 mt-1 font-semibold">الحالة المرضية: ${escapeHtml(ch.healthNotes)}</p>` : ''}
                                         </div>
                                     `).join('')}
                                 </div>
@@ -1844,8 +1850,14 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                                     ${widowChildren.map(ch => `
                                         <div class="bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-xl p-3">
-                                            <p class="font-bold text-slate-900 dark:text-white">${escapeHtml(ch.name)} (${escapeHtml(ch.gender || '-')})</p>
+                                            <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                                <p class="font-bold text-slate-900 dark:text-white">${escapeHtml(ch.name)} (${escapeHtml(ch.gender || '-')})</p>
+                                                <span class="${ch.healthStatus === 'مريض' ? 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300' : 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300'} text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                                    ${escapeHtml(ch.healthStatus || 'سليم')}
+                                                </span>
+                                            </div>
                                             <p class="text-slate-500 dark:text-slate-400 mt-0.5">هوية: ${escapeHtml(ch.idNumber || '-')} | ميلاد: ${escapeHtml(ch.birthDate || '-')}</p>
+                                            ${ch.healthStatus === 'مريض' && ch.healthNotes ? `<p class="text-rose-600 dark:text-rose-400 mt-1 font-semibold">الحالة المرضية: ${escapeHtml(ch.healthNotes)}</p>` : ''}
                                         </div>
                                     `).join('')}
                                 </div>
@@ -1942,6 +1954,7 @@
         function addWidowChildRow(childData = {}) {
             const container = document.getElementById('widow-children-rows-container');
             if (!container) return;
+            const isSick = childData.healthStatus === 'مريض';
             const row = document.createElement('div');
             row.className = 'widow-child-row bg-white dark:bg-slate-800 border border-purple-200 dark:border-slate-700 rounded-xl p-3 space-y-2';
             row.innerHTML = `
@@ -1954,7 +1967,7 @@
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div>
                         <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">تاريخ الميلاد</label>
                         <input type="date" value="${escapeAttr(childData.birthDate || '')}" oninput="updateFormInfantsCounts()" onchange="updateFormInfantsCounts()"
@@ -1967,6 +1980,18 @@
                             <option value="أنثى" ${childData.gender === 'أنثى' ? 'selected' : ''}>أنثى</option>
                         </select>
                     </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">الحالة الصحية</label>
+                        <select onchange="toggleChildHealthNotes(this)" class="widow-child-health-status w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-purple-400">
+                            <option value="سليم" ${!isSick ? 'selected' : ''}>سليم</option>
+                            <option value="مريض" ${isSick ? 'selected' : ''}>مريض</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="child-health-notes-wrapper ${isSick ? '' : 'hidden'}">
+                    <label class="block text-[11px] font-bold text-rose-600 dark:text-rose-400 mb-0.5">شرح الحالة المرضية</label>
+                    <input type="text" placeholder="اكتب تفاصيل المرض أو العلاج المطلوب..." value="${escapeAttr(childData.healthNotes || '')}"
+                        class="widow-child-health-notes w-full px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-700 bg-rose-50/50 dark:bg-rose-950/30 text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-rose-400">
                 </div>
             `;
             container.appendChild(row);
@@ -2016,8 +2041,12 @@
                 const idNumber = row.querySelector('.widow-child-id').value.trim();
                 const birthDate = row.querySelector('.widow-child-birth-date').value;
                 const gender = row.querySelector('.widow-child-gender').value;
+                const healthStatus = row.querySelector('.widow-child-health-status')?.value || 'سليم';
+                const healthNotes = healthStatus === 'مريض'
+                    ? (row.querySelector('.widow-child-health-notes')?.value.trim() || '')
+                    : '';
                 if (name) {
-                    result.push({ name, idNumber, birthDate, gender });
+                    result.push({ name, idNumber, birthDate, gender, healthStatus, healthNotes });
                 }
             });
             return result;
@@ -2222,41 +2251,32 @@
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 ${children.map(ch => `
-                                    <span class="bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-xl px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200">
-                                        ${escapeHtml(ch.name)} (${escapeHtml(ch.gender || '-')}) — هوية: ${escapeHtml(ch.idNumber || '-')} — ميلاد: ${escapeHtml(ch.birthDate || '-')}
+                                    <span class="bg-white dark:bg-slate-800 border ${ch.healthStatus === 'مريض' ? 'border-rose-300 dark:border-rose-700' : 'border-blue-200 dark:border-slate-700'} rounded-xl px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200">
+                                        ${escapeHtml(ch.name)} (${escapeHtml(ch.gender || '-')}) — هوية: ${escapeHtml(ch.idNumber || '-')} — ميلاد: ${escapeHtml(ch.birthDate || '-')} — <strong class="${ch.healthStatus === 'مريض' ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${escapeHtml(ch.healthStatus || 'سليم')}</strong>${ch.healthStatus === 'مريض' && ch.healthNotes ? ` (${escapeHtml(ch.healthNotes)})` : ''}
                                     </span>
                                 `).join('')}
                             </div>
                         </div>
                     ` : ''}
-
-                    <div class="text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-                        ${latestParcel ? `آخر طرد: <strong class="text-slate-800 dark:text-slate-200">${escapeHtml(latestParcel.type)}</strong> (${escapeHtml(latestParcel.date)})` : 'لم يتم استلام طرود بعد'}
-                    </div>
-                </div>
-            `}).join('');
-            safeCreateIcons();
-        }
-
-        // إظهار أو إخفاء حقول الزوجة حسب الحالة الاجتماعية
-        function toggleWifeFields() {
-            const maritalStatus = document.getElementById('marital-status').value;
-            const wifeBox = document.getElementById('wife-details-box');
-            const wifeNameInput = document.getElementById('wife-name');
-            const wifeIdInput = document.getElementById('wife-id-number');
-
-            if (maritalStatus === 'متزوج') {
-                wifeBox.classList.remove('hidden');
+        // إظهار أو إخفاء خانة شرح الحالة المرضية للطفل
+        function toggleChildHealthNotes(selectEl) {
+            const row = selectEl.closest('.child-row, .widow-child-row');
+            if (!row) return;
+            const wrapper = row.querySelector('.child-health-notes-wrapper');
+            if (!wrapper) return;
+            if (selectEl.value === 'مريض') {
+                wrapper.classList.remove('hidden');
             } else {
-                wifeBox.classList.add('hidden');
-                wifeNameInput.value = '';
-                wifeIdInput.value = '';
+                wrapper.classList.add('hidden');
+                const notesInput = wrapper.querySelector('input');
+                if (notesInput) notesInput.value = '';
             }
         }
 
         // إدارة صفوف الأبناء داخل نموذج التسجيل الرئيسي
         function addChildRow(childData = {}) {
             const container = document.getElementById('children-rows-container');
+            const isSick = childData.healthStatus === 'مريض';
             const row = document.createElement('div');
             row.className = 'child-row bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-xl p-3 space-y-2';
             row.innerHTML = `
@@ -2269,7 +2289,7 @@
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div>
                         <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">تاريخ الميلاد</label>
                         <input type="date" value="${escapeAttr(childData.birthDate || '')}" oninput="updateFormInfantsCounts()" onchange="updateFormInfantsCounts()"
@@ -2282,6 +2302,18 @@
                             <option value="أنثى" ${childData.gender === 'أنثى' ? 'selected' : ''}>أنثى</option>
                         </select>
                     </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">الحالة الصحية</label>
+                        <select onchange="toggleChildHealthNotes(this)" class="child-health-status w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-blue-400">
+                            <option value="سليم" ${!isSick ? 'selected' : ''}>سليم</option>
+                            <option value="مريض" ${isSick ? 'selected' : ''}>مريض</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="child-health-notes-wrapper ${isSick ? '' : 'hidden'}">
+                    <label class="block text-[11px] font-bold text-rose-600 dark:text-rose-400 mb-0.5">شرح الحالة المرضية</label>
+                    <input type="text" placeholder="اكتب تفاصيل المرض أو العلاج المطلوب..." value="${escapeAttr(childData.healthNotes || '')}"
+                        class="child-health-notes w-full px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-700 bg-rose-50/50 dark:bg-rose-950/30 text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-rose-400">
                 </div>
             `;
             container.appendChild(row);
@@ -2368,6 +2400,8 @@
                             'تاريخ الميلاد': ch.birthDate || '-',
                             'العمر التقريبي': formatChildAgeLabel(ch.birthDate),
                             'الجنس': ch.gender || '-',
+                            'الحالة الصحية للطفل': ch.healthStatus || 'سليم',
+                            'شرح الحالة المرضية': ch.healthStatus === 'مريض' ? (ch.healthNotes || '-') : '-',
                             'اسم ولي الأمر': f.headName || '-',
                             'هوية ولي الأمر': f.idNumber || '-',
                             'رقم الجوال': f.phone || '-',
@@ -2390,6 +2424,8 @@
                             'تاريخ الميلاد': ch.birthDate || '-',
                             'العمر التقريبي': formatChildAgeLabel(ch.birthDate),
                             'الجنس': ch.gender || '-',
+                            'الحالة الصحية للطفل': ch.healthStatus || 'سليم',
+                            'شرح الحالة المرضية': ch.healthStatus === 'مريض' ? (ch.healthNotes || '-') : '-',
                             'اسم ولي الأمر': w.name || '-',
                             'هوية ولي الأمر': w.idNumber || '-',
                             'رقم الجوال': w.phone || '-',
@@ -2415,6 +2451,8 @@
                 { wch: 14 }, // تاريخ الميلاد
                 { wch: 16 }, // العمر التقريبي
                 { wch: 9 },  // الجنس
+                { wch: 16 }, // الحالة الصحية للطفل
+                { wch: 26 }, // شرح الحالة المرضية
                 { wch: 26 }, // اسم ولي الأمر
                 { wch: 16 }, // هوية ولي الأمر
                 { wch: 14 }, // رقم الجوال
@@ -2451,8 +2489,8 @@
                 ]);
                 XLSX.utils.sheet_add_json(ws, infantsRows, { origin: 'A4' });
                 ws['!merges'] = [
-                    { s: { r: 0, c: 0 }, e: { r: 0, c: 13 } },
-                    { s: { r: 1, c: 0 }, e: { r: 1, c: 13 } }
+                    { s: { r: 0, c: 0 }, e: { r: 0, c: 15 } },
+                    { s: { r: 1, c: 0 }, e: { r: 1, c: 15 } }
                 ];
                 applyInfantsSheetFormatting(ws);
                 ws['!rows'] = [{ hpt: 28 }, { hpt: 22 }, { hpt: 10 }, { hpt: 24 }];
@@ -2505,8 +2543,12 @@
                 const idNumber = row.querySelector('.child-id').value.trim();
                 const birthDate = row.querySelector('.child-birth-date').value;
                 const gender = row.querySelector('.child-gender').value;
+                const healthStatus = row.querySelector('.child-health-status')?.value || 'سليم';
+                const healthNotes = healthStatus === 'مريض'
+                    ? (row.querySelector('.child-health-notes')?.value.trim() || '')
+                    : '';
                 if (name) {
-                    result.push({ name, idNumber, birthDate, gender });
+                    result.push({ name, idNumber, birthDate, gender, healthStatus, healthNotes });
                 }
             });
             return result;
@@ -2948,8 +2990,8 @@
                                 </div>
                                 <div class="flex flex-wrap gap-2">
                                     ${children.map(ch => `
-                                        <span class="bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-xl px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200">
-                                            ${escapeHtml(ch.name)} (${escapeHtml(ch.gender)}) — هوية: ${escapeHtml(ch.idNumber || '-')} — ميلاد: ${escapeHtml(ch.birthDate || '-')}
+                                        <span class="bg-white dark:bg-slate-800 border ${ch.healthStatus === 'مريض' ? 'border-rose-300 dark:border-rose-700' : 'border-blue-200 dark:border-slate-700'} rounded-xl px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200">
+                                            ${escapeHtml(ch.name)} (${escapeHtml(ch.gender)}) — هوية: ${escapeHtml(ch.idNumber || '-')} — ميلاد: ${escapeHtml(ch.birthDate || '-')} — <strong class="${ch.healthStatus === 'مريض' ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${escapeHtml(ch.healthStatus || 'سليم')}</strong>${ch.healthStatus === 'مريض' && ch.healthNotes ? ` (${escapeHtml(ch.healthNotes)})` : ''}
                                         </span>
                                     `).join('')}
                                 </div>
@@ -3409,6 +3451,8 @@
                             'رقم هوية الطفل': ch.idNumber || '-',
                             'تاريخ الميلاد': ch.birthDate || '-',
                             'الجنس': ch.gender || '-',
+                            'الحالة الصحية للطفل': ch.healthStatus || 'سليم',
+                            'شرح الحالة المرضية': ch.healthStatus === 'مريض' ? (ch.healthNotes || '-') : '-',
                             'اسم ولي الأمر / رب الأسرة': f.headName,
                             'هوية ولي الأمر': f.idNumber,
                             'حالة الإقامة': f.residencyStatus || 'نازح'
@@ -3424,6 +3468,8 @@
                             'رقم هوية الطفل': ch.idNumber || '-',
                             'تاريخ الميلاد': ch.birthDate || '-',
                             'الجنس': ch.gender || '-',
+                            'الحالة الصحية للطفل': ch.healthStatus || 'سليم',
+                            'شرح الحالة المرضية': ch.healthStatus === 'مريض' ? (ch.healthNotes || '-') : '-',
                             'اسم ولي الأمر / رب الأسرة': w.name,
                             'هوية ولي الأمر': w.idNumber,
                             'حالة الإقامة': w.residencyStatus || 'نازح'
