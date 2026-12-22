@@ -190,6 +190,10 @@
                         <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                         <span>تصدير Excel مفروز</span>
                     </button>
+                    <button type="button" onclick="exportInfantsToExcel()" class="flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer" title="تصدير كشف الأطفال من عمر شهرين إلى سنتين">
+                        <i data-lucide="baby" class="w-4 h-4"></i>
+                        <span>كشف الرضّع (Excel)</span>
+                    </button>
                     <button type="button" onclick="logoutAdmin()" class="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                         <span>خروج</span>
@@ -322,14 +326,14 @@
                         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">رابط تطبيق المركز الرسمي</h3>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">افتح الرابط مباشرة أو انسخه وأرسله عبر الواتساب ليتمكن الجميع من الاستعلام عن الطرود:</p>
                         <div class="mt-2.5 flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                            <input type="text" id="public-app-url" readonly value="https://mahershmohammed41-cyber.github.io/campingard/"
+                            <input type="text" id="public-app-url" readonly value="https://mahershmohammed41-cyber.github.io/dahiancamp/"
                                 class="w-full bg-transparent text-xs sm:text-sm font-mono font-bold text-blue-700 dark:text-blue-300 outline-none select-all text-left" dir="ltr">
                         </div>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 w-full lg:w-auto shrink-0">
-                    <a href="https://mahershmohammed41-cyber.github.io/campingard/" target="_blank" rel="noopener noreferrer"
+                    <a href="https://mahershmohammed41-cyber.github.io/dahiancamp/" target="_blank" rel="noopener noreferrer"
                        class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-xs sm:text-sm px-4 py-3.5 rounded-xl shadow-md transition">
                         <i data-lucide="globe" class="w-4 h-4"></i>
                         <span>فتح الرابط</span>
@@ -339,7 +343,7 @@
                         <i data-lucide="copy" class="w-4 h-4"></i>
                         <span>نسخ الرابط</span>
                     </button>
-                    <a href="https://wa.me/?text=%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%A5%D9%8A%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AF%D8%AD%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20-%20%D8%A7%D8%AF%D8%AE%D9%84%20%D8%A8%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9%20%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%83%20%D9%88%D8%A7%D9%84%D8%B7%D8%B1%D9%88%D8%AF%3A%20https%3A%2F%2Fmahershmohammed41-cyber.github.io%2Fcampingard%2F"
+                    <a href="https://wa.me/?text=%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%A5%D9%8A%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AF%D8%AD%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20-%20%D8%A7%D8%AF%D8%AE%D9%84%20%D8%A8%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9%20%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%83%20%D9%88%D8%A7%D9%84%D8%B7%D8%B1%D9%88%D8%AF%3A%20https%3A%2F%2Fmahershmohammed41-cyber.github.io%2Fdahiancamp%2F"
                        target="_blank" rel="noopener noreferrer"
                        class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-3.5 rounded-xl shadow-md transition">
                         <i data-lucide="send" class="w-4 h-4"></i>
@@ -523,8 +527,8 @@
                 <div id="admin-quick-search-results" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5"></div>
             </div>
 
-            <!-- بطاقات الإحصائيات الخمس -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- بطاقات الإحصائيات الست -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
                     <div>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">إجمالي الأسر</p>
@@ -571,7 +575,17 @@
                         <h3 id="stat-special-cases" class="text-3xl font-black text-amber-600 dark:text-amber-400 mt-1">0</h3>
                     </div>
                     <div class="bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 p-3.5 rounded-2xl">
-                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-cyan-200/80 dark:border-cyan-900/70 flex items-center justify-between gap-2">
+                    <div class="space-y-1.5">
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">أطفال (شهرين - سنتين)</p>
+                        <h3 id="stat-infants-count" class="text-3xl font-black text-cyan-600 dark:text-cyan-400">0</h3>
+                        <button type="button" onclick="exportInfantsToExcel()" class="inline-flex items-center gap-1 text-[11px] font-bold bg-cyan-50 hover:bg-cyan-100 dark:bg-cyan-950/60 dark:hover:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 px-2.5 py-1 rounded-lg transition cursor-pointer no-print">
+                            <i data-lucide="download" class="w-3 h-3"></i>
+                            <span>تصدير وإرسال Excel</span>
+                        </button>
+                    </div>
+                    <div class="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-600 dark:text-cyan-400 p-3.5 rounded-2xl shrink-0">
+                        <i data-lucide="baby" class="w-6 h-6"></i>
                     </div>
                 </div>
             </div>
@@ -753,6 +767,13 @@
                                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                                         <span>إضافة ابن/ابنة</span>
                                     </button>
+                                </div>
+                                <div class="bg-cyan-50/90 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/70 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                                    <span class="font-bold text-cyan-900 dark:text-cyan-200 flex items-center gap-1.5">
+                                        <i data-lucide="baby" class="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400"></i>
+                                        <span>عدد الأطفال (من شهرين إلى سنتين):</span>
+                                    </span>
+                                    <span id="form-infants-count" class="bg-cyan-600 text-white font-black px-2.5 py-0.5 rounded-full">0</span>
                                 </div>
                                 <div id="children-rows-container" class="space-y-2"></div>
                             </div>
@@ -961,6 +982,13 @@
                                         <span>إضافة ابن/ابنة</span>
                                     </button>
                                 </div>
+                                <div class="bg-cyan-50/90 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/70 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                                    <span class="font-bold text-cyan-900 dark:text-cyan-200 flex items-center gap-1.5">
+                                        <i data-lucide="baby" class="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400"></i>
+                                        <span>عدد الأطفال (من شهرين إلى سنتين):</span>
+                                    </span>
+                                    <span id="widow-form-infants-count" class="bg-cyan-600 text-white font-black px-2.5 py-0.5 rounded-full">0</span>
+                                </div>
                                 <div id="widow-children-rows-container" class="space-y-2"></div>
                             </div>
                         </div>
@@ -1153,7 +1181,7 @@
         const PENDING_SYNC_KEY = 'al_dahyan_pending_sync_v1';
         const SCRIPT_URL_KEY = 'al_dahyan_google_script_url_v1';
         const THEME_STORAGE_KEY = 'al_dahyan_theme_mode';
-        const DEFAULT_SCRIPT_URL = '';
+        const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwz1cZAY_wavoFgd7RCCxx1958fk2P3zTaJZj0hofGY5iGstLcg29xLIAfJKsrZvj_-/exec';
 
         // بيانات الدخول الإداري
         const FALLBACK_ADMIN_CREDENTIALS = {
@@ -1925,7 +1953,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">تاريخ الميلاد</label>
-                        <input type="date" value="${escapeAttr(childData.birthDate || '')}"
+                        <input type="date" value="${escapeAttr(childData.birthDate || '')}" oninput="updateFormInfantsCounts()" onchange="updateFormInfantsCounts()"
                             class="widow-child-birth-date w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-purple-400">
                     </div>
                     <div>
@@ -1938,7 +1966,26 @@
                 </div>
             `;
             container.appendChild(row);
+            updateFormInfantsCounts();
             safeCreateIcons();
+        }
+
+        function removeWidowChildRow(btn) {
+            const row = btn.closest('.widow-child-row');
+            if (row) {
+                row.remove();
+                updateFormInfantsCounts();
+            }
+        }
+
+        function renderWidowChildRows(childrenArray) {
+            const container = document.getElementById('widow-children-rows-container');
+            if (!container) return;
+            container.innerHTML = '';
+            if (Array.isArray(childrenArray) && childrenArray.length > 0) {
+                childrenArray.forEach(ch => addWidowChildRow(ch));
+            }
+            updateFormInfantsCounts();
         }
 
         function removeWidowChildRow(btn) {
@@ -2113,6 +2160,7 @@
             listEl.innerHTML = filtered.map(w => {
                 const parcels = Array.isArray(w.parcels) ? w.parcels : [];
                 const children = Array.isArray(w.children) ? w.children : [];
+                const infantsCount = countInfantsBetweenTwoMonthsAndTwoYears(children);
                 const latestParcel = parcels.length > 0 ? parcels[parcels.length - 1] : null;
                 return `
                 <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-purple-200 dark:border-purple-900/60 p-5 hover:border-purple-400 transition space-y-3.5">
@@ -2164,7 +2212,10 @@
 
                     ${children.length > 0 ? `
                         <div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 rounded-2xl p-3 space-y-1.5">
-                            <p class="text-xs font-extrabold text-blue-950 dark:text-blue-300">الأبناء (${children.length}):</p>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="text-xs font-extrabold text-blue-950 dark:text-blue-300">الأبناء (${children.length}):</p>
+                                ${infantsCount > 0 ? `<span class="bg-cyan-100 dark:bg-cyan-900/60 text-cyan-800 dark:text-cyan-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">أطفال (شهرين - سنتين): ${infantsCount}</span>` : ''}
+                            </div>
                             <div class="flex flex-wrap gap-2">
                                 ${children.map(ch => `
                                     <span class="bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-xl px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200">
@@ -2217,7 +2268,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">تاريخ الميلاد</label>
-                        <input type="date" value="${escapeAttr(childData.birthDate || '')}"
+                        <input type="date" value="${escapeAttr(childData.birthDate || '')}" oninput="updateFormInfantsCounts()" onchange="updateFormInfantsCounts()"
                             class="child-birth-date w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-blue-400">
                     </div>
                     <div>
@@ -2230,6 +2281,7 @@
                 </div>
             `;
             container.appendChild(row);
+            updateFormInfantsCounts();
             safeCreateIcons();
         }
 
@@ -2237,6 +2289,199 @@
             const row = btn.closest('.child-row');
             if (row) {
                 row.remove();
+                updateFormInfantsCounts();
+            }
+        }
+
+        function renderChildRows(childrenArray) {
+            const container = document.getElementById('children-rows-container');
+            container.innerHTML = '';
+            if (Array.isArray(childrenArray) && childrenArray.length > 0) {
+                childrenArray.forEach(ch => addChildRow(ch));
+            }
+            updateFormInfantsCounts();
+        }
+
+        // حساب ما إذا كان عمر الطفل بين شهرين وسنتين (2 إلى 24 شهراً)
+        function isChildBetweenTwoMonthsAndTwoYears(birthDateStr) {
+            if (!birthDateStr) return false;
+            const birthDate = new Date(birthDateStr);
+            if (isNaN(birthDate.getTime())) return false;
+
+            const today = new Date();
+            if (birthDate > today) return false;
+
+            let months = (today.getFullYear() - birthDate.getFullYear()) * 12 + (today.getMonth() - birthDate.getMonth());
+            if (today.getDate() < birthDate.getDate()) {
+                months -= 1;
+            }
+            return months >= 2 && months <= 24;
+        }
+
+        // حساب عدد الأطفال من عمر شهرين إلى سنتين داخل قائمة أبناء
+        function countInfantsBetweenTwoMonthsAndTwoYears(childrenArray) {
+            if (!Array.isArray(childrenArray)) return 0;
+            return childrenArray.filter(ch => ch && isChildBetweenTwoMonthsAndTwoYears(ch.birthDate)).length;
+        }
+
+        // تنسيق عمر الطفل بشكل واضح (بالأشهر أو السنوات والأشهر)
+        function formatChildAgeLabel(birthDateStr) {
+            if (!birthDateStr) return '-';
+            const birthDate = new Date(birthDateStr);
+            if (isNaN(birthDate.getTime())) return '-';
+
+            const today = new Date();
+            if (birthDate > today) return '-';
+
+            let months = (today.getFullYear() - birthDate.getFullYear()) * 12 + (today.getMonth() - birthDate.getMonth());
+            if (today.getDate() < birthDate.getDate()) {
+                months -= 1;
+            }
+            if (months < 1) return 'أقل من شهر';
+            if (months === 1) return 'شهر واحد';
+            if (months === 2) return 'شهران';
+            if (months < 12) return `${months} أشهر`;
+
+            const years = Math.floor(months / 12);
+            const remMonths = months % 12;
+            const yearLabel = years === 1 ? 'سنة' : 'سنتان';
+            if (remMonths === 0) return yearLabel;
+            const remLabel = remMonths === 1 ? 'شهر' : (remMonths === 2 ? 'شهران' : `${remMonths} أشهر`);
+            return `${yearLabel} و${remLabel}`;
+        }
+
+        // بناء صفوف كشف الأطفال (من عمر شهرين إلى سنتين) مرتبة ومنظمة
+        function buildInfantsReportRows() {
+            const rows = [];
+            families.forEach(f => {
+                (f.children || []).forEach(ch => {
+                    if (ch && isChildBetweenTwoMonthsAndTwoYears(ch.birthDate)) {
+                        rows.push({
+                            'م': rows.length + 1,
+                            'الفئة': 'أسرة',
+                            'اسم الطفل/ة': ch.name || '-',
+                            'رقم هوية الطفل': ch.idNumber || '-',
+                            'تاريخ الميلاد': ch.birthDate || '-',
+                            'العمر التقريبي': formatChildAgeLabel(ch.birthDate),
+                            'الجنس': ch.gender || '-',
+                            'اسم ولي الأمر': f.headName || '-',
+                            'هوية ولي الأمر': f.idNumber || '-',
+                            'رقم الجوال': f.phone || '-',
+                            'حالة الإقامة': f.residencyStatus || 'نازح',
+                            'نوع الإقامة': f.housingType || 'خيمة',
+                            'مكان السكن الحالي': f.currentHousingLocation || '-',
+                            'الحالة الصحية للأسرة': f.healthStatus || 'سليمة'
+                        });
+                    }
+                });
+            });
+            widows.forEach(w => {
+                (w.children || []).forEach(ch => {
+                    if (ch && isChildBetweenTwoMonthsAndTwoYears(ch.birthDate)) {
+                        rows.push({
+                            'م': rows.length + 1,
+                            'الفئة': 'أرملة',
+                            'اسم الطفل/ة': ch.name || '-',
+                            'رقم هوية الطفل': ch.idNumber || '-',
+                            'تاريخ الميلاد': ch.birthDate || '-',
+                            'العمر التقريبي': formatChildAgeLabel(ch.birthDate),
+                            'الجنس': ch.gender || '-',
+                            'اسم ولي الأمر': w.name || '-',
+                            'هوية ولي الأمر': w.idNumber || '-',
+                            'رقم الجوال': w.phone || '-',
+                            'حالة الإقامة': w.residencyStatus || 'نازح',
+                            'نوع الإقامة': w.housingType || 'خيمة',
+                            'مكان السكن الحالي': w.currentHousingLocation || '-',
+                            'الحالة الصحية للأسرة': w.healthStatus || 'سليمة'
+                        });
+                    }
+                });
+            });
+            return rows;
+        }
+
+        // تنسيق عرض الأعمدة في ورقة كشف الأطفال لمنع قصّ النصوص
+        function applyInfantsSheetFormatting(ws) {
+            ws['!views'] = [{ RTL: true }];
+            ws['!cols'] = [
+                { wch: 5 },  // م
+                { wch: 10 }, // الفئة
+                { wch: 24 }, // اسم الطفل/ة
+                { wch: 16 }, // رقم هوية الطفل
+                { wch: 14 }, // تاريخ الميلاد
+                { wch: 16 }, // العمر التقريبي
+                { wch: 9 },  // الجنس
+                { wch: 26 }, // اسم ولي الأمر
+                { wch: 16 }, // هوية ولي الأمر
+                { wch: 14 }, // رقم الجوال
+                { wch: 12 }, // حالة الإقامة
+                { wch: 12 }, // نوع الإقامة
+                { wch: 22 }, // مكان السكن الحالي
+                { wch: 18 }  // الحالة الصحية للأسرة
+            ];
+            ws['!rows'] = [{ hpt: 26 }];
+        }
+
+        // تصدير وإرسال كشف الأطفال (شهرين - سنتين) بصيغة Excel مستقلة ومنسقة
+        async function exportInfantsToExcel() {
+            try {
+                if (typeof XLSX === 'undefined') {
+                    showToast('مكتبة Excel قيد التحميل، حاول مجدداً');
+                    return;
+                }
+
+                const infantsRows = buildInfantsReportRows();
+                if (infantsRows.length === 0) {
+                    showToast('لا يوجد أطفال مسجلون ضمن الفئة العمرية (شهرين - سنتين) حالياً');
+                    return;
+                }
+
+                const wb = XLSX.utils.book_new();
+                wb.Workbook = { Views: [{ RTL: true }] };
+
+                const todayStr = new Date().toISOString().split('T')[0];
+                const ws = XLSX.utils.aoa_to_sheet([
+                    ['مركز إيواء الدحيان — كشف الأطفال من عمر شهرين إلى سنتين'],
+                    [`تاريخ إصدار الكشف: ${todayStr}    |    إجمالي الأطفال: ${infantsRows.length}`],
+                    []
+                ]);
+                XLSX.utils.sheet_add_json(ws, infantsRows, { origin: 'A4' });
+                ws['!merges'] = [
+                    { s: { r: 0, c: 0 }, e: { r: 0, c: 13 } },
+                    { s: { r: 1, c: 0 }, e: { r: 1, c: 13 } }
+                ];
+                applyInfantsSheetFormatting(ws);
+                ws['!rows'] = [{ hpt: 28 }, { hpt: 22 }, { hpt: 10 }, { hpt: 24 }];
+                XLSX.utils.book_append_sheet(wb, ws, 'أطفال (شهرين - سنتين)');
+
+                const fileName = `كشف_أطفال_شهرين_إلى_سنتين_مركز_الدحيان_${todayStr}.xlsx`;
+                const wbOut = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+                const fileBlob = new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+                // إتاحة الإرسال المباشر عبر الواتساب/المشاركة على الجوال إذا كان المتصفح يدعم مشاركة الملفات
+                if (navigator.canShare && typeof File !== 'undefined') {
+                    const excelFile = new File([fileBlob], fileName, { type: fileBlob.type });
+                    if (navigator.canShare({ files: [excelFile] })) {
+                        try {
+                            await navigator.share({
+                                title: 'كشف الأطفال (من شهرين إلى سنتين) - مركز إيواء الدحيان',
+                                text: `كشف الأطفال من عمر شهرين إلى سنتين — العدد: ${infantsRows.length} طفل/ة`,
+                                files: [excelFile]
+                            });
+                            showToast('تم فتح خيارات إرسال كشف الأطفال بنجاح');
+                            return;
+                        } catch (shareErr) {
+                            if (shareErr && shareErr.name === 'AbortError') return;
+                        }
+                    }
+                }
+
+                // التحميل المباشر لملف Excel في حال عدم دعم المشاركة أو على الكمبيوتر
+                XLSX.writeFile(wb, fileName);
+                showToast(`تم تصدير كشف الأطفال (${infantsRows.length} طفل/ة) بنجاح`);
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء تصدير كشف الأطفال');
             }
         }
 
@@ -2624,6 +2869,7 @@
             listContainer.innerHTML = filtered.map(fam => {
                 const parcels = Array.isArray(fam.parcels) ? fam.parcels : [];
                 const children = Array.isArray(fam.children) ? fam.children : [];
+                const infantsCount = countInfantsBetweenTwoMonthsAndTwoYears(children);
                 const latestParcel = parcels.length > 0 ? parcels[parcels.length - 1] : null;
 
                 return `
@@ -2692,7 +2938,10 @@
 
                         ${children.length > 0 ? `
                             <div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 rounded-2xl p-3 space-y-1.5">
-                                <p class="text-xs font-extrabold text-blue-950 dark:text-blue-300">الأبناء (${children.length}):</p>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <p class="text-xs font-extrabold text-blue-950 dark:text-blue-300">الأبناء (${children.length}):</p>
+                                    ${infantsCount > 0 ? `<span class="bg-cyan-100 dark:bg-cyan-900/60 text-cyan-800 dark:text-cyan-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">أطفال (شهرين - سنتين): ${infantsCount}</span>` : ''}
+                                </div>
                                 <div class="flex flex-wrap gap-2">
                                     ${children.map(ch => `
                                         <span class="bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-xl px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200">
@@ -2863,11 +3112,17 @@
             const widowsSpecialCases = widows.filter(w => w.healthStatus && w.healthStatus !== 'سليمة').length;
             const specialCases = familiesSpecialCases + widowsSpecialCases;
 
+            const familiesInfants = families.reduce((sum, f) => sum + countInfantsBetweenTwoMonthsAndTwoYears(f.children), 0);
+            const widowsInfants = widows.reduce((sum, w) => sum + countInfantsBetweenTwoMonthsAndTwoYears(w.children), 0);
+            const totalInfants = familiesInfants + widowsInfants;
+
             document.getElementById('stat-total-families').textContent = totalFamilies;
             document.getElementById('stat-total-individuals').textContent = totalIndividuals;
             document.getElementById('stat-widows-count').textContent = widowsCount;
             document.getElementById('stat-total-parcels').textContent = totalParcels;
             document.getElementById('stat-special-cases').textContent = specialCases;
+            const infantsStatEl = document.getElementById('stat-infants-count');
+            if (infantsStatEl) infantsStatEl.textContent = totalInfants;
             document.getElementById('widows-tab-badge').textContent = widowsCount;
         }
 
@@ -3110,6 +3365,7 @@
                     'اسم الزوجة': f.wifeName || '-',
                     'رقم هوية الزوجة': f.wifeIdNumber || '-',
                     'عدد الأبناء': (f.children || []).length,
+                    'أطفال (شهرين - سنتين)': countInfantsBetweenTwoMonthsAndTwoYears(f.children),
                     'الحالة الصحية': f.healthStatus,
                     'عدد الطرود': (f.parcels || []).length,
                     'ملاحظات': f.notes || '-'
@@ -3130,6 +3386,7 @@
                     'حالة السكن الأصلي': w.originalHousingStatus || 'غير محدد',
                     'عدد أفراد الأسرة': w.familySize || 1,
                     'عدد الأبناء': (w.children || []).length,
+                    'أطفال (شهرين - سنتين)': countInfantsBetweenTwoMonthsAndTwoYears(w.children),
                     'الحالة الصحية': w.healthStatus || 'سليمة',
                     'عدد الطرود': (w.parcels || []).length
                 }));
@@ -3172,6 +3429,12 @@
                 const wsChildren = XLSX.utils.json_to_sheet(childrenRows.length ? childrenRows : [{ 'ملاحظة': 'لا توجد بيانات أبناء' }]);
                 wsChildren['!views'] = [{ RTL: true }];
                 XLSX.utils.book_append_sheet(wb, wsChildren, 'كشف الأبناء المفروز');
+
+                // 3.5 ورقة كشف الأطفال (من عمر شهرين إلى سنتين) منسقة بالكامل
+                const infantsSheetRows = buildInfantsReportRows();
+                const wsInfants = XLSX.utils.json_to_sheet(infantsSheetRows.length ? infantsSheetRows : [{ 'ملاحظة': 'لا يوجد أطفال ضمن الفئة العمرية (شهرين - سنتين)' }]);
+                applyInfantsSheetFormatting(wsInfants);
+                XLSX.utils.book_append_sheet(wb, wsInfants, 'أطفال (شهرين - سنتين)');
 
                 // 4. ورقة أرشيف الطرود والمساعدات (الأسر + الأرامل)
                 const parcelsRows = [];
