@@ -508,8 +508,8 @@
                 <div id="admin-quick-search-results" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5"></div>
             </div>
 
-            <!-- بطاقات الإحصائيات الست -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <!-- بطاقات الإحصائيات الثماني -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
                     <div>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">إجمالي الأسر</p>
@@ -571,6 +571,34 @@
                     </div>
                     <div class="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-600 dark:text-cyan-400 p-3.5 rounded-2xl shrink-0">
                         <i data-lucide="baby" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-orange-200/80 dark:border-orange-900/70 flex items-center justify-between gap-2">
+                    <div class="space-y-1.5">
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">استلام الخبز</p>
+                        <h3 id="stat-bread-count" class="text-3xl font-black text-orange-600 dark:text-orange-400">0</h3>
+                        <button type="button" onclick="exportBreadToExcel()" class="inline-flex items-center gap-1 text-[11px] font-bold bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/60 dark:hover:bg-orange-900/60 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 px-2.5 py-1 rounded-lg transition cursor-pointer no-print">
+                            <i data-lucide="download" class="w-3 h-3"></i>
+                            <span>تصدير وإرسال Excel</span>
+                        </button>
+                    </div>
+                    <div class="bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 p-3.5 rounded-2xl shrink-0">
+                        <i data-lucide="wheat" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-teal-200/80 dark:border-teal-900/70 flex items-center justify-between gap-2">
+                    <div class="space-y-1.5">
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">استلام نقدي</p>
+                        <h3 id="stat-cash-count" class="text-3xl font-black text-teal-600 dark:text-teal-400">0</h3>
+                        <button type="button" onclick="exportCashToExcel()" class="inline-flex items-center gap-1 text-[11px] font-bold bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2.5 py-1 rounded-lg transition cursor-pointer no-print">
+                            <i data-lucide="download" class="w-3 h-3"></i>
+                            <span>تصدير وإرسال Excel</span>
+                        </button>
+                    </div>
+                    <div class="bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-400 p-3.5 rounded-2xl shrink-0">
+                        <i data-lucide="banknote" class="w-6 h-6"></i>
                     </div>
                 </div>
             </div>
@@ -787,6 +815,24 @@
 
                             <div id="form-parcels-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
 
+                            <!-- خيارات استلام الخبز والاستلام النقدي -->
+                            <div class="pt-2 border-t border-emerald-200/60 dark:border-emerald-800/50 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label for="received-bread" class="flex items-center gap-2.5 bg-orange-50/90 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/60 rounded-xl px-3 py-2.5 cursor-pointer hover:bg-orange-100/70 dark:hover:bg-orange-950/50 transition">
+                                    <input type="checkbox" id="received-bread" class="w-4 h-4 accent-orange-600 rounded cursor-pointer">
+                                    <span class="text-xs font-extrabold text-orange-900 dark:text-orange-200 flex items-center gap-1.5">
+                                        <i data-lucide="wheat" class="w-4 h-4 text-orange-600 dark:text-orange-400"></i>
+                                        <span>استلام الخبز</span>
+                                    </span>
+                                </label>
+                                <label for="received-cash" class="flex items-center gap-2.5 bg-teal-50/90 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/60 rounded-xl px-3 py-2.5 cursor-pointer hover:bg-teal-100/70 dark:hover:bg-teal-950/50 transition">
+                                    <input type="checkbox" id="received-cash" class="w-4 h-4 accent-teal-600 rounded cursor-pointer">
+                                    <span class="text-xs font-extrabold text-teal-900 dark:text-teal-200 flex items-center gap-1.5">
+                                        <i data-lucide="banknote" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+                                        <span>استلام نقدي</span>
+                                    </span>
+                                </label>
+                            </div>
+
                             <div class="pt-2 border-t border-emerald-200/60 dark:border-emerald-800/50">
                                 <label for="notes" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">ملاحظات إضافية</label>
                                 <textarea id="notes" rows="2" placeholder="أي تفاصيل إضافية مهمة..."
@@ -1000,6 +1046,24 @@
                             </div>
 
                             <div id="widow-form-parcels-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+
+                            <!-- خيارات استلام الخبز والاستلام النقدي للأرملة -->
+                            <div class="pt-2 border-t border-purple-200/60 dark:border-purple-800/50 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label for="widow-received-bread" class="flex items-center gap-2.5 bg-orange-50/90 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/60 rounded-xl px-3 py-2.5 cursor-pointer hover:bg-orange-100/70 dark:hover:bg-orange-950/50 transition">
+                                    <input type="checkbox" id="widow-received-bread" class="w-4 h-4 accent-orange-600 rounded cursor-pointer">
+                                    <span class="text-xs font-extrabold text-orange-900 dark:text-orange-200 flex items-center gap-1.5">
+                                        <i data-lucide="wheat" class="w-4 h-4 text-orange-600 dark:text-orange-400"></i>
+                                        <span>استلام الخبز</span>
+                                    </span>
+                                </label>
+                                <label for="widow-received-cash" class="flex items-center gap-2.5 bg-teal-50/90 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/60 rounded-xl px-3 py-2.5 cursor-pointer hover:bg-teal-100/70 dark:hover:bg-teal-950/50 transition">
+                                    <input type="checkbox" id="widow-received-cash" class="w-4 h-4 accent-teal-600 rounded cursor-pointer">
+                                    <span class="text-xs font-extrabold text-teal-900 dark:text-teal-200 flex items-center gap-1.5">
+                                        <i data-lucide="banknote" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+                                        <span>استلام نقدي</span>
+                                    </span>
+                                </label>
+                            </div>
                         </div>
 
                         <button type="submit" id="widow-submit-btn" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md shadow-purple-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
@@ -2052,6 +2116,8 @@
             const familySize = parseInt(document.getElementById('widow-family-size').value, 10) || 1;
             const healthStatus = document.getElementById('widow-health-status').value;
             const children = collectWidowChildrenFromForm();
+            const receivedBread = Boolean(document.getElementById('widow-received-bread')?.checked);
+            const receivedCash = Boolean(document.getElementById('widow-received-cash')?.checked);
 
             const duplicate = widows.find(w => w.idNumber === idNumber && w.id !== editId);
             if (duplicate) {
@@ -2075,6 +2141,8 @@
                         healthStatus,
                         children,
                         parcels: [...widowFormTempParcels],
+                        receivedBread,
+                        receivedCash,
                         updatedAt: new Date().toISOString()
                     };
                 }
@@ -2093,6 +2161,8 @@
                     healthStatus,
                     children,
                     parcels: [...widowFormTempParcels],
+                    receivedBread,
+                    receivedCash,
                     createdAt: new Date().toISOString()
                 });
                 showToast('تم تسجيل الأرملة بنجاح');
@@ -2120,6 +2190,10 @@
             document.getElementById('widow-health-status').value = w.healthStatus || 'سليمة';
             renderWidowChildRows(w.children || []);
             renderWidowFormParcels(w.parcels || []);
+            const widowBreadEl = document.getElementById('widow-received-bread');
+            const widowCashEl = document.getElementById('widow-received-cash');
+            if (widowBreadEl) widowBreadEl.checked = Boolean(w.receivedBread);
+            if (widowCashEl) widowCashEl.checked = Boolean(w.receivedCash);
 
             document.getElementById('widow-form-title').innerHTML = '<i data-lucide="edit-3" class="w-5 h-5 text-amber-600"></i><span>تعديل بيانات الأرملة</span>';
             document.getElementById('widow-submit-btn-text').textContent = 'حفظ التعديلات';
@@ -2190,6 +2264,8 @@
                                 <span class="bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(w.residencyStatus || 'نازح')}</span>
                                 <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(w.housingType || 'خيمة')}</span>
                                 <span class="bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full">سكن أصلي: ${escapeHtml(w.originalHousingStatus || 'غير محدد')}</span>
+                                ${w.receivedBread ? `<span class="bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-200 border border-orange-200 dark:border-orange-800 text-xs font-bold px-2.5 py-0.5 rounded-full">استلم خبز</span>` : ''}
+                                ${w.receivedCash ? `<span class="bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full">استلم نقدي</span>` : ''}
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 no-print">
@@ -2557,6 +2633,137 @@
             }
         }
 
+        // بناء صفوف كشف مستفيدي الخبز أو النقدي (الأسر + الأرامل)
+        function buildBenefitReportRows(benefitKey) {
+            const rows = [];
+            families.forEach(f => {
+                if (f && f[benefitKey]) {
+                    rows.push({
+                        'م': rows.length + 1,
+                        'الفئة': 'أسرة',
+                        'اسم المستفيد': f.headName || '-',
+                        'رقم الهوية': f.idNumber || '-',
+                        'رقم الجوال': f.phone || '-',
+                        'حالة الإقامة': f.residencyStatus || 'نازح',
+                        'نوع الإقامة': f.housingType || 'خيمة',
+                        'مكان السكن الحالي': f.currentHousingLocation || '-',
+                        'عدد الأفراد': f.familySize || 1,
+                        'استلام الخبز': f.receivedBread ? 'نعم' : 'لا',
+                        'استلام نقدي': f.receivedCash ? 'نعم' : 'لا',
+                        'الحالة الصحية': f.healthStatus || 'سليمة'
+                    });
+                }
+            });
+            widows.forEach(w => {
+                if (w && w[benefitKey]) {
+                    rows.push({
+                        'م': rows.length + 1,
+                        'الفئة': 'أرملة',
+                        'اسم المستفيد': w.name || '-',
+                        'رقم الهوية': w.idNumber || '-',
+                        'رقم الجوال': w.phone || '-',
+                        'حالة الإقامة': w.residencyStatus || 'نازح',
+                        'نوع الإقامة': w.housingType || 'خيمة',
+                        'مكان السكن الحالي': w.currentHousingLocation || '-',
+                        'عدد الأفراد': w.familySize || 1,
+                        'استلام الخبز': w.receivedBread ? 'نعم' : 'لا',
+                        'استلام نقدي': w.receivedCash ? 'نعم' : 'لا',
+                        'الحالة الصحية': w.healthStatus || 'سليمة'
+                    });
+                }
+            });
+            return rows;
+        }
+
+        // تنسيق عرض الأعمدة في كشف مستفيدي الخبز / النقدي
+        function applyBenefitSheetFormatting(ws) {
+            ws['!views'] = [{ RTL: true }];
+            ws['!cols'] = [
+                { wch: 5 },  // م
+                { wch: 10 }, // الفئة
+                { wch: 28 }, // اسم المستفيد
+                { wch: 16 }, // رقم الهوية
+                { wch: 14 }, // رقم الجوال
+                { wch: 12 }, // حالة الإقامة
+                { wch: 12 }, // نوع الإقامة
+                { wch: 22 }, // مكان السكن الحالي
+                { wch: 12 }, // عدد الأفراد
+                { wch: 13 }, // استلام الخبز
+                { wch: 13 }, // استلام نقدي
+                { wch: 18 }  // الحالة الصحية
+            ];
+            ws['!rows'] = [{ hpt: 26 }];
+        }
+
+        // تصدير وإرسال كشف المستفيدين (خبز أو نقدي) بصيغة Excel منظمة
+        async function exportBenefitToExcel(benefitKey, label, filePrefix, sheetName) {
+            try {
+                if (typeof XLSX === 'undefined') {
+                    showToast('مكتبة Excel قيد التحميل، حاول مجدداً');
+                    return;
+                }
+
+                const rows = buildBenefitReportRows(benefitKey);
+                if (rows.length === 0) {
+                    showToast(`لا توجد عائلات مسجلة في كشف ${label} حالياً`);
+                    return;
+                }
+
+                const wb = XLSX.utils.book_new();
+                wb.Workbook = { Views: [{ RTL: true }] };
+
+                const todayStr = new Date().toISOString().split('T')[0];
+                const ws = XLSX.utils.aoa_to_sheet([
+                    [`مركز إيواء الدحيان — كشف العائلات المستفيدة من ${label}`],
+                    [`تاريخ إصدار الكشف: ${todayStr}    |    إجمالي العائلات المستفيدة: ${rows.length}`],
+                    []
+                ]);
+                XLSX.utils.sheet_add_json(ws, rows, { origin: 'A4' });
+                ws['!merges'] = [
+                    { s: { r: 0, c: 0 }, e: { r: 0, c: 11 } },
+                    { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } }
+                ];
+                applyBenefitSheetFormatting(ws);
+                ws['!rows'] = [{ hpt: 28 }, { hpt: 22 }, { hpt: 10 }, { hpt: 24 }];
+                XLSX.utils.book_append_sheet(wb, ws, sheetName);
+
+                const fileName = `${filePrefix}_مركز_الدحيان_${todayStr}.xlsx`;
+                const wbOut = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+                const fileBlob = new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+                if (navigator.canShare && typeof File !== 'undefined') {
+                    const excelFile = new File([fileBlob], fileName, { type: fileBlob.type });
+                    if (navigator.canShare({ files: [excelFile] })) {
+                        try {
+                            await navigator.share({
+                                title: `كشف ${label} - مركز إيواء الدحيان`,
+                                text: `كشف العائلات المستفيدة من ${label} — العدد: ${rows.length} أسرة`,
+                                files: [excelFile]
+                            });
+                            showToast(`تم فتح خيارات إرسال كشف ${label} بنجاح`);
+                            return;
+                        } catch (shareErr) {
+                            if (shareErr && shareErr.name === 'AbortError') return;
+                        }
+                    }
+                }
+
+                XLSX.writeFile(wb, fileName);
+                showToast(`تم تصدير كشف ${label} (${rows.length} أسرة) بنجاح`);
+            } catch (err) {
+                console.error(err);
+                showToast(`حدث خطأ أثناء تصدير كشف ${label}`);
+            }
+        }
+
+        function exportBreadToExcel() {
+            return exportBenefitToExcel('receivedBread', 'استلام الخبز', 'كشف_مستفيدي_الخبز', 'مستفيدو الخبز');
+        }
+
+        function exportCashToExcel() {
+            return exportBenefitToExcel('receivedCash', 'الاستلام النقدي', 'كشف_مستفيدي_النقدي', 'مستفيدو النقدي');
+        }
+
         function collectChildrenFromForm() {
             const rows = document.querySelectorAll('#children-rows-container .child-row');
             const result = [];
@@ -2642,6 +2849,8 @@
             const children = collectChildrenFromForm();
             const healthStatus = document.getElementById('health-status').value;
             const notes = document.getElementById('notes').value.trim();
+            const receivedBread = Boolean(document.getElementById('received-bread')?.checked);
+            const receivedCash = Boolean(document.getElementById('received-cash')?.checked);
 
             const duplicateId = families.find(f => f.idNumber === idNumber && f.id !== editId);
             if (duplicateId) {
@@ -2669,6 +2878,8 @@
                         children,
                         healthStatus,
                         parcels: [...formTempParcels],
+                        receivedBread,
+                        receivedCash,
                         notes,
                         updatedAt: new Date().toISOString()
                     };
@@ -2692,6 +2903,8 @@
                     children,
                     healthStatus,
                     parcels: [...formTempParcels],
+                    receivedBread,
+                    receivedCash,
                     notes,
                     createdAt: new Date().toISOString(),
                     updatedAt: new Date().toISOString()
@@ -2729,6 +2942,10 @@
             renderChildRows(fam.children || []);
             document.getElementById('health-status').value = fam.healthStatus;
             renderFormParcels(fam.parcels || []);
+            const breadEl = document.getElementById('received-bread');
+            const cashEl = document.getElementById('received-cash');
+            if (breadEl) breadEl.checked = Boolean(fam.receivedBread);
+            if (cashEl) cashEl.checked = Boolean(fam.receivedCash);
             document.getElementById('notes').value = fam.notes || '';
 
             document.getElementById('form-title').innerHTML = '<i data-lucide="edit-3" class="w-5 h-5 text-amber-600"></i><span>تعديل بيانات الأسرة</span>';
@@ -2949,6 +3166,8 @@
                                     <span class="bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(fam.residencyStatus || 'نازح')}</span>
                                     <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(fam.housingType || 'خيمة')}</span>
                                     <span class="bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full">سكن أصلي: ${escapeHtml(fam.originalHousingStatus || 'غير محدد')}</span>
+                                    ${fam.receivedBread ? `<span class="bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-200 border border-orange-200 dark:border-orange-800 text-xs font-bold px-2.5 py-0.5 rounded-full">استلم خبز</span>` : ''}
+                                    ${fam.receivedCash ? `<span class="bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full">استلم نقدي</span>` : ''}
                                 </div>
                             </div>
 
@@ -3184,6 +3403,9 @@
             const widowsInfants = widows.reduce((sum, w) => sum + countInfantsBetweenTwoMonthsAndTwoYears(w.children), 0);
             const totalInfants = familiesInfants + widowsInfants;
 
+            const totalBread = families.filter(f => f && f.receivedBread).length + widows.filter(w => w && w.receivedBread).length;
+            const totalCash = families.filter(f => f && f.receivedCash).length + widows.filter(w => w && w.receivedCash).length;
+
             document.getElementById('stat-total-families').textContent = totalFamilies;
             document.getElementById('stat-total-individuals').textContent = totalIndividuals;
             document.getElementById('stat-widows-count').textContent = widowsCount;
@@ -3191,6 +3413,10 @@
             document.getElementById('stat-special-cases').textContent = specialCases;
             const infantsStatEl = document.getElementById('stat-infants-count');
             if (infantsStatEl) infantsStatEl.textContent = totalInfants;
+            const breadStatEl = document.getElementById('stat-bread-count');
+            if (breadStatEl) breadStatEl.textContent = totalBread;
+            const cashStatEl = document.getElementById('stat-cash-count');
+            if (cashStatEl) cashStatEl.textContent = totalCash;
             document.getElementById('widows-tab-badge').textContent = widowsCount;
         }
 
@@ -3436,6 +3662,8 @@
                     'أطفال (شهرين - سنتين)': countInfantsBetweenTwoMonthsAndTwoYears(f.children),
                     'الحالة الصحية': f.healthStatus,
                     'عدد الطرود': (f.parcels || []).length,
+                    'استلام الخبز': f.receivedBread ? 'نعم' : 'لا',
+                    'استلام نقدي': f.receivedCash ? 'نعم' : 'لا',
                     'ملاحظات': f.notes || '-'
                 }));
                 const wsFamilies = XLSX.utils.json_to_sheet(familiesRows.length ? familiesRows : [{ 'ملاحظة': 'لا توجد بيانات أسر' }]);
@@ -3456,7 +3684,9 @@
                     'عدد الأبناء': (w.children || []).length,
                     'أطفال (شهرين - سنتين)': countInfantsBetweenTwoMonthsAndTwoYears(w.children),
                     'الحالة الصحية': w.healthStatus || 'سليمة',
-                    'عدد الطرود': (w.parcels || []).length
+                    'عدد الطرود': (w.parcels || []).length,
+                    'استلام الخبز': w.receivedBread ? 'نعم' : 'لا',
+                    'استلام نقدي': w.receivedCash ? 'نعم' : 'لا'
                 }));
                 const wsWidows = XLSX.utils.json_to_sheet(widowsRows.length ? widowsRows : [{ 'ملاحظة': 'لا توجد بيانات أرامل' }]);
                 wsWidows['!views'] = [{ RTL: true }];
@@ -3539,6 +3769,18 @@
                 const wsParcels = XLSX.utils.json_to_sheet(parcelsRows.length ? parcelsRows : [{ 'ملاحظة': 'لا توجد طرود مسجلة' }]);
                 wsParcels['!views'] = [{ RTL: true }];
                 XLSX.utils.book_append_sheet(wb, wsParcels, 'أرشيف الطرود');
+
+                // 5. ورقة مستفيدي الخبز
+                const breadRows = buildBenefitReportRows('receivedBread');
+                const wsBread = XLSX.utils.json_to_sheet(breadRows.length ? breadRows : [{ 'ملاحظة': 'لا توجد عائلات مسجلة لاستلام الخبز' }]);
+                applyBenefitSheetFormatting(wsBread);
+                XLSX.utils.book_append_sheet(wb, wsBread, 'مستفيدو الخبز');
+
+                // 6. ورقة مستفيدي النقدي
+                const cashRows = buildBenefitReportRows('receivedCash');
+                const wsCash = XLSX.utils.json_to_sheet(cashRows.length ? cashRows : [{ 'ملاحظة': 'لا توجد عائلات مسجلة للاستلام النقدي' }]);
+                applyBenefitSheetFormatting(wsCash);
+                XLSX.utils.book_append_sheet(wb, wsCash, 'مستفيدو النقدي');
 
                 const fileName = `مركز_إيواء_الدحيان_${new Date().toISOString().split('T')[0]}.xlsx`;
                 XLSX.writeFile(wb, fileName);
